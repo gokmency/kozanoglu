@@ -1,4 +1,4 @@
-# Reddi Miras Nasıl Yapılır? Şartları ve 3 Aylık Süre
+# Reddi miras nasıl yapılır? Şartları ve 3 aylık süre
 > Reddi miras, vefat eden kişinin (mirasbırakanın) son yerleşim yerindeki sulh hukuk mahkemesine 3 ay içinde yazılı dilekçe veya sözlü beyan verilerek yapılır. Bu işlemle mirasçı, vefat eden yakınının tüm malvarlığı haklarıyla birlikte vergi, kredi ve icra gibi şahsi borçlarından da sorumlu olmaktan kurtulur.
 
 ## Kısaca

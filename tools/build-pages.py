@@ -73,7 +73,7 @@ def page(path, title, desc, hero_img, graph, body, og_desc=None, og_img=None, og
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{og}"><meta name="twitter:image" content="{SITE}{og_img or '/assets/og-kozanoglu.jpg'}">
   <link rel="preload" as="image" href="/assets/{hero_img}" fetchpriority="high">
   {FONTS}
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/pages.css?v=20261113">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/pages.css?v=20261202">
   {BOOT}
   <link rel="stylesheet" href="/transitions.css?v=20261113"><script defer src="/transitions.js?v=20261113"></script>
   <script type="application/ld+json">{ld}</script>

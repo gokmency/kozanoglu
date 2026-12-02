@@ -90,3 +90,6 @@ body{-webkit-font-smoothing:antialiased}html{-webkit-text-size-adjust:100%}
 @media(max-width:900px){.doc-list{grid-template-columns:1fr;margin-top:40px}.doc-list li{grid-template-columns:36px 1fr;padding:20px 0}.doc-list strong{font-size:20px}}
 .footer-contact{display:grid;gap:10px;justify-items:start}.footer-mail{display:inline-block;overflow-wrap:anywhere;font-size:15px!important;color:rgba(241,238,231,.82)!important;border-bottom:1px solid rgba(241,238,231,.28);padding-bottom:2px}.footer-mail:hover{color:#fff!important;border-color:#fff}
 .contact-card .contact-value strong{overflow-wrap:anywhere;min-width:0}
+.post-hero-media img,.post-feature img{object-position:right center}
+.post-card img,.post-hero-media img{height:auto}
+@media(max-width:900px){.post-feature img{height:auto}}

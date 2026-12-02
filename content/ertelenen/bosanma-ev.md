@@ -1,4 +1,4 @@
-# Boşanmada Ev Kimde Kalır? Tapu ve Mal Paylaşımı Rehberi
+# Boşanmada ev kimde kalır? Tapu ve mal paylaşımı rehberi
 > Boşanmada ev, kural olarak tapuda kimin adına kayıtlıysa mülkiyet olarak onda kalır; ancak diğer eş evin değerinin yarısı oranında nakit alacak talep edebilir. Evlilik birliği içinde karşılığı verilerek alınan taşınmazlar edinilmiş mal sayılır ve mal rejiminin tasfiyesi davasında hesaplamaya dahil edilir.
 
 ## Kısaca

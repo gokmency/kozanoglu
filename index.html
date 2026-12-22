@@ -272,8 +272,10 @@ if(shown!==target||seeking||want>=0)raf=requestAnimationFrame(tick);else stamp=0
 const kick=()=>{if(!raf&&on)raf=requestAnimationFrame(tick)};
 function onScroll(){target=scrollProgress();kick()}
 function onResize(){measure();onScroll()}
+let videoLoading=false;
 async function loadVideo(){
-if(video.src)return;
+if(video.src||videoLoading)return;
+videoLoading=true;
 const conn=navigator.connection;if(conn&&conn.saveData){loadLine.remove();return}
 video.preload='auto';
 try{

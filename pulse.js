@@ -11,7 +11,9 @@
   var optedOut = navigator.webdriver || navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
 
   // PostHog: kayıt kapalı, kalıcı kimlik yok (persistence: memory), IP projede anonim.
-  if (PH && !optedOut) {
+  // Yaklaşık 120 KB'lık betik sayfa yüklendikten ve tarayıcı boşa çıktıktan sonra indirilir;
+  // böylece ilk açılışta ana iş parçacığıyla ve görsellerle yarışmaz.
+  function startPosthog() {
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag onFeatureFlags".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
     window.posthog.init(PH, {
       api_host: 'https://eu.i.posthog.com', persistence: 'memory', person_profiles: 'identified_only',
@@ -19,6 +21,14 @@
       capture_pageleave: true, enable_heatmaps: true, respect_dnt: true
     });
     window.posthog.register({ site: host.replace(/^www\./, '') });
+  }
+  if (PH && !optedOut) {
+    var idle = function () {
+      if (window.requestIdleCallback) window.requestIdleCallback(startPosthog, { timeout: 4000 });
+      else setTimeout(startPosthog, 1500);
+    };
+    if (document.readyState === 'complete') idle();
+    else window.addEventListener('load', idle, { once: true });
   }
   if (!EP || optedOut) return;
 
